@@ -8,12 +8,12 @@ spec:
     image: nginx:1.26
     ports:
     - containerPort: 80
-  env:
-  - name: topic
-    value: k8s
-  - name: sub-topic
-    value: environment-demo
-  - name: trainer
-    value: keshava
-  - name: platform
-    value: online
+    env:
+    - name: topic
+      value: k8s
+    - name: sub-topic
+      value: environment-demo
+    - name: trainer
+      value: keshava
+    - name: platform
+      value: online
