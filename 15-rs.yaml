@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: frontend
+  labels:
+    app: roboshop
+    tier: roboshop-frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: roboshop
+      tier: roboshop-frontend
+  # pod definition
+  template:
+    metadata:
+      labels:
+        tier: roboshop-frontend
+        app: roboshop
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.26
