@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-dep
+  labels:
+    project: roboshop
+    tier: frontend-tier
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      project: roboshop
+      tier: frontend-tier
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        tier: frontend-tier
+    spec:
+      containers:
+      - image: nginx:1.26
+        name: nginx
+        ports:
+        - containerPort: 80
